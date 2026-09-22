@@ -1,0 +1,29 @@
+//Q83: Count vowels and consonants in a string.
+
+/*
+Sample Test Cases:
+Input 1:
+hello
+Output 1:
+Vowels=2, Consonants=3
+
+*/
+#include<stdio.h>
+int main () {
+	char str[30];
+	int n=0,t=0;
+	scanf("%s",str);
+	//printf("%s",str);
+	for (int i=0;str[i]!='\0';i++) {
+		if (str[i]=='a'||str[i]=='e'||str[i]=='i'||str[i]=='o'||str[i]=='u') {
+			n++;
+		}
+		else {
+			t++;
+		}
+	}
+	printf("%d:vowels\n",n);
+	printf("%d:consonant",t);
+	
+	return 0;
+}
