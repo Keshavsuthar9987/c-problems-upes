@@ -1,11 +1,11 @@
-//Q85: Reverse a string.
+//Q88: Replace spaces with hyphens in a string.
 
 /*
 Sample Test Cases:
 Input 1:
-abcd
+hello world
 Output 1:
-dcba
+hello-world
 
 */
 #include<stdio.h>
