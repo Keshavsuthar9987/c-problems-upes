@@ -1,0 +1,48 @@
+//Q93: Check if two strings are anagrams of each other.
+
+/*
+Sample Test Cases:
+Input 1:
+listen
+silent
+Output 1:
+Anagrams
+
+Input 2:
+hello
+world
+Output 2:
+Not anagrams
+
+*/
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+	char str[100],strr[100];
+	int count[256]={0},n,m,f=0;
+	printf("enter the first word ");
+	scanf("%s",str);
+	printf("enter the second word ");
+	scanf("%s",strr);
+	for (int i=0;str[i]!='\0';i++) {
+		count[(unsigned char)str[i]]++;
+	}
+	for (int i=0;str[i]!='\0';i++) {
+		count[(unsigned char)strr[i]]--;
+	}
+	for (int i=0;i<256;i++) {
+		if (count[i]!=0) {
+			f=1;
+			break;
+		}
+	}
+	if (f==1) {
+		printf("this is not a anagram");
+	}
+	else {
+		printf("this is a anagram");
+	}
+    return 0;
+}
+
