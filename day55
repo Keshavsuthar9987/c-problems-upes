@@ -20,7 +20,7 @@ Output 3:
 */
 #include <stdio.h>
 int main() {
-	int arr[100],n,count=0,temp;
+	int arr[100],n,count=0,temp,l=0;
 	printf("enter the index: ");
     scanf("%d",&n);	
 	for(int i=0;i<n;i++) {
@@ -34,12 +34,11 @@ int main() {
 				count++;
 			}
 		}
-		if(count>n/2) {
-			arr[i]=temp;
+		if (count>=n/2) {
+			temp=arr[i];
 			break;
 		}
 	}
 	printf("%d",temp);
-			
     return 0;
 }
