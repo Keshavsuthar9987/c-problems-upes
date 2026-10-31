@@ -1,0 +1,41 @@
+/Q115: Write a program to take two strings s and t as inputs (assume all characters are lowercase). The task is to determine if s and t are valid anagrams, meaning they contain the same characters with the same frequencies. Print "Anagram" if they are, otherwise "Not Anagram".
+
+/*
+Sample Test Cases:
+Input 1:
+s = "anagram", t = "nagaram"
+Output 1:
+Anagram
+
+Input 2:
+s = "rat", t = "car"
+Output 2:
+Not Anagram
+
+*/
+#include<stdio.h> 
+int main () {
+	char str[100],st[100];
+	int count[256]={0},flag=0;
+	printf("enter the first word ");
+	scanf("%s",str);
+	printf("enter the second word ");
+	scanf("%s",st);
+	for(int i=0;str[i]!='\0';i++){
+		count[str[i]]++;
+		count[st[i]]--;
+	}
+	for (int i=0;i<256;i++) {
+		if (count[i]!=0) {
+			flag=1;
+		}
+	}
+	if (flag==1) {
+		printf("not anagram");
+	}
+	else {
+		printf("anagram");
+	}
+	return 0;
+}
+	
