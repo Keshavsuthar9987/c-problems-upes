@@ -29,5 +29,6 @@ void main () {
 	fgets(strr,100,stdin);
 	fprintf(ptr,"%s",strr);
 	printf("done");
+    fclose(ptr);
 	
 }
