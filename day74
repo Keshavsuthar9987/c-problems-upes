@@ -1,0 +1,31 @@
+//Q124: Take two filenames from the user – a source file and a destination file. Copy all the content from the source file to the destination file using fgetc() and fputc().
+
+/*
+Sample Test Cases:
+Input 1:
+Source File: source.txt (Content: Learning C File Handling)
+Output 1:
+File copied successfully to destination.txt
+
+*/
+#include<stdio.h>
+
+void main () {
+	int n=0,q=0,l=0;
+	char str[100],strr[100],ch,dest[100];
+	FILE *ptr=NULL, *fp=NULL;
+	printf("enter the source filename: ");
+	scanf("%s",str);
+	ptr=fopen(str,"r");
+	while(!feof(ptr)){
+		fgets(strr,50,ptr);
+	}
+	printf("%s\n",strr);
+	fclose(ptr);
+	printf("enter the destination filename: ");
+	scanf("%s",dest);
+	fp=fopen(dest,"w");
+	fprintf(fp,"%s",strr);
+	printf("done");
+	fclose(fp);
+}
