@@ -1,0 +1,39 @@
+#include <stdio.h>
+
+int main() {
+    FILE *ptr;
+    char name[50];
+    int roll, marks;
+
+    /* Writing records to file */
+    ptr = fopen("students.txt", "w");
+
+    if (ptr == NULL) {
+        printf("File could not be created!\n");
+        return 1;
+    }
+
+    fprintf(ptr, "Asha 101 85\n");
+    fprintf(ptr, "Ravi 102 92\n");
+
+    fclose(ptr);
+
+    /* Reading records from file */
+    ptr = fopen("students.txt", "r");
+
+    if (ptr == NULL) {
+        printf("File could not be opened!\n");
+        return 1;
+    }
+
+    printf("Student Records:\n");
+
+    while (fscanf(ptr, "%s %d %d", name, &roll, &marks) == 3) {
+        printf("Name: %s | Roll: %d | Marks: %d\n",
+               name, roll, marks);
+    }
+
+    fclose(ptr);
+
+    return 0;
+}
