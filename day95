@@ -1,0 +1,52 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Define structure for Student details
+struct Student {
+    char name[50];
+    int roll;
+    int marks;
+};
+
+int main() {
+    int n;
+
+    // 1. Read the number of students
+    printf("Enter number of students: ");
+    if (scanf("%d", &n) != 1 || n <= 0) {
+        return 1;
+    }
+
+    // Allocate memory for 'n' students
+    struct Student* students = (struct Student*)malloc(n * sizeof(struct Student));
+    if (students == NULL) {
+        return 1;
+    }
+
+    // 2. Input student details
+    printf("Enter details (Name Roll Marks) for each student:\n");
+    for (int i = 0; i < n; i++) {
+        if (scanf("%s %d %d", students[i].name, &students[i].roll, &students[i].marks) != 3) {
+            free(students);
+            return 1;
+        }
+    }
+
+    // 3. Find the student with the highest marks
+    int top_index = 0;
+    for (int i = 1; i < n; i++) {
+        if (students[i].marks > students[top_index].marks) {
+            top_index = i;
+        }
+    }
+
+    // Store the top student details in a separate structure variable
+    struct Student top_student = students[top_index];
+
+    // 4. Print the output
+    printf("\nTop Student: %s | Roll: %d | Marks: %d\n", top_student.name, top_student.roll, top_student.marks);
+
+    // Free allocated memory
+    free(students);
+    return 0;
+}
