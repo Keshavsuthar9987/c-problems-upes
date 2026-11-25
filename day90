@@ -1,0 +1,69 @@
+Q140: Define a struct with enum Gender and print person's gender.
+
+/*
+Sample Test Cases:
+Input 1:
+Gender=MALE
+Output 1:
+Male
+
+*/
+  #include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+
+// 1. Define the enum Gender
+enum Gender {
+    MALE,
+    FEMALE,
+    OTHER,
+    UNKNOWN
+};
+
+// 2. Define the Person structure containing the Gender enum
+struct Person {
+    enum Gender gender;
+};
+
+int main() {
+    char input[50];
+    struct Person person;
+    person.gender = UNKNOWN;
+
+    // Read the input gender string (e.g., MALE, FEMALE)
+    if (scanf("%49s", input) != 1) {
+        return 1;
+    }
+
+    // Convert input string to uppercase to make the comparison case-insensitive
+    for (int i = 0; input[i]; i++) {
+        input[i] = toupper((unsigned char)input[i]);
+    }
+
+    // Parse the input string and assign the corresponding enum value
+    if (strcmp(input, "MALE") == 0 || strcmp(input, "GENDER=MALE") == 0) {
+        person.gender = MALE;
+    } else if (strcmp(input, "FEMALE") == 0 || strcmp(input, "GENDER=FEMALE") == 0) {
+        person.gender = FEMALE;
+    } else if (strcmp(input, "OTHER") == 0 || strcmp(input, "GENDER=OTHER") == 0) {
+        person.gender = OTHER;
+    }
+
+    // Print the output based on the assigned enum value
+    switch (person.gender) {
+        case MALE:
+            printf("Male\n");
+            break;
+        case FEMALE:
+            printf("Female\n");
+            break;
+        case OTHER:
+            printf("Other\n");
+            break;
+        default:
+            printf("Unknown\n");
+            break;
+    }
+
+    return 0;
+}
