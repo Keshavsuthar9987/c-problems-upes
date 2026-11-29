@@ -1,27 +1,35 @@
-#include <stdio.h>
+#include<stdio.h>
+enum traffic {Green,Yellow,Red};
+int main () {
+	enum traffic sign;
+	char str[100];
+	printf("enetr the light colour");
+	fgets(str,100,stdin);
+	if (str[0]=='G' || str[0]=='g') {
+		sign=Green;
+	}
+	else if (str[0]=='Y' ||str[0]=='y') {
+		sign=Yellow;
+	}
+	else if (str[0]=='R' || str[0]=='r') {
+		sign=Red;
+	}
+	else {
+		printf("invalid input");
+		return 1;
+	}
+	switch(sign) {
+		case Green: 
+			printf("go");
+			break;
 
-enum TrafficLight {
-    RED,
-    YELLOW,
-    GREEN
-};
-
-int main() {
-    enum TrafficLight signal = GREEN;
-
-    switch (signal) {
-        case RED:
-            printf("Stop\n");
-            break;
-
-        case YELLOW:
-            printf("Wait\n");
-            break;
-
-        case GREEN:
-            printf("Go\n");
-            break;
-    }
-
-    return 0;
+		case Yellow:
+			printf("wait");
+			break;
+		case Red: 
+			printf("stop");
+			break;
+	}
+	
+	return 0;
 }
