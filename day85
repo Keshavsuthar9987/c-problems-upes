@@ -1,0 +1,12 @@
+
+#include<stdio.h>
+enum months {A=10,B=11,C=12};
+int main () {
+	printf("A=%d\n",A);
+	printf("B=%d\n",C);
+	printf("C=%d\n",C);
+	
+	
+	
+	return 0;
+}
