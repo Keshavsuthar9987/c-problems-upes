@@ -1,0 +1,57 @@
+//Q136: Use enum to represent menu choices (ADD, SUBTRACT, MULTIPLY) and perform operations using switch.
+
+/*
+Sample Test Cases:
+Input 1:
+ADD 10 20
+Output 1:
+30
+
+*/
+#include<stdio.h>
+#include<string.h>
+enum calc { Add,Subtract,Multiply};
+int main() {
+	char str[10];
+	int a , b;
+	enum calc sign;
+	scanf("%s",str);
+	if (str[0]=='A') {
+		sign=Add;
+	}
+	else if (str[0]=='S') {
+		sign=Subtract;
+	}
+	else if (str[0]=='M') {
+		sign=Multiply;
+	}
+	else {
+		printf("invalid");
+		return 1;
+	}
+	switch (sign) {
+		case Add:
+		printf("enter num 1\n");
+		scanf("%d",&a);
+		printf("enter num 2\n");
+		scanf("%d",&b);
+		printf("ans=%d",a+b);
+		break;
+		case Subtract:
+		printf("enter num 1\n");
+		scanf("%d",&a);
+		printf("enter num 2\n");
+		scanf("%d",&b);
+		printf("ans=%d",a-b);
+		break;
+		case Multiply:
+		printf("enter num 1\n");
+		scanf("%d",&a);
+		printf("enter num 2\n");
+		scanf("%d",&b);
+		printf("ans=%d",a*b);
+		break;
+	}
+	return 0;
+}
+		
