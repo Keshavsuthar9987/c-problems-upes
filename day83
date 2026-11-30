@@ -1,41 +1,98 @@
-#include <stdio.h>
+//Q133: Create an enum for months and print how many days each month has.
 
-enum Month {
-    JAN = 1, FEB, MAR, APR, MAY, JUN,
-    JUL, AUG, SEP, OCT, NOV, DEC
-};
+/*
+Sample Test Cases:
+Input 1:
+FEB
+Output 1:
+28 or 29 days
 
-int main() {
-    enum Month month = FEB;
-
-    switch (month) {
-        case JAN:
-            printf("31 days\n");
-            break;
-
-        case FEB:
-            printf("28 or 29 days\n");
-            break;
-
-        case MAR:
-            printf("31 days\n");
-            break;
-
-        case APR:
-            printf("30 days\n");
-            break;
-
-        case MAY:
-            printf("31 days\n");
-            break;
-
-        case JUN:
-            printf("30 days\n");
-            break;
-
-        case JUL:
-            printf("31 days\n");
-            break;
-
-        case AUG:
-            printf("31 
+*/
+#include<stdio.h>
+#include<string.h>
+enum months {January,February,March,April,May,June,July,August,September,October,November,December};
+int main () {
+	char str[100];
+	enum months sign;
+	scanf("%s",str);
+	if(strcmp(str,"January")==0) {
+		sign=January;
+	}
+	else if (strcmp(str,"February")==0) {
+		sign=February;
+	}
+	else if (strcmp(str,"March")==0) {
+		sign=March;
+	}
+	else if (strcmp(str,"April")==0) {
+		sign=April;
+	}
+	else if (strcmp(str,"May")==0) {
+		sign=May;
+	}
+	else if (strcmp(str,"June")==0) {
+		sign=June;
+	}
+	else if (strcmp(str,"July")==0) {
+		sign=July;
+	}
+	else if (strcmp(str,"August")==0) {
+		sign=August;
+	}
+	else if (strcmp(str,"September")==0) {
+		sign=September;
+	}
+	else if (strcmp(str,"October")==0) {
+		sign=October;
+	}
+	else if (strcmp(str,"November")==0) {
+		sign=November;
+	}
+	else if (strcmp(str,"December")==0) {
+		sign=December;
+	}
+	else {
+		printf("invalid input");
+	}
+		
+	switch(sign) {
+		case January:
+		printf("31 days");
+		break;
+		case February:
+		printf("28 or 29 days");
+		break;
+		case March:
+		printf("31 days");
+		break;
+		case April:
+		printf("30 days");
+		break;
+		case May:
+		printf("31 days");
+		break;
+		case June:
+		printf("30 days");
+		break;
+		case July:
+		printf("31 days");
+		break;
+		case August:
+		printf("31 days");
+		break;
+		case September:
+		printf("30 days");
+		break;
+		case October:
+		printf("31 days");
+		break;
+		case November:
+		printf("30 days");
+		break;
+		case December:
+		printf("31 days");
+		break;
+	}
+		
+	return 0;
+}
