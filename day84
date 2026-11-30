@@ -1,0 +1,44 @@
+//Q134: Define an enum with SUCCESS, FAILURE, and TIMEOUT, and print messages accordingly.
+
+/*
+Sample Test Cases:
+Input 1:
+FAILURE
+Output 1:
+Operation failed
+
+*/
+#include<stdio.h>
+#include<string.h>
+enum months {FAILURE,SUCCESS,TIMEOUT};
+int main () {
+	char str[100];
+	enum months sign;
+	scanf("%s",str);
+	if (str[0]=='F') {
+		sign=FAILURE;
+	}
+	else if (str[0]=='S') {
+		sign=SUCCESS;
+	}
+	else if (str[0]=='T') {
+		sign=TIMEOUT;
+	}
+	else {
+		printf("invalid");
+		return 1;
+	}
+	switch(sign) {
+		case FAILURE:
+		printf("Operation failed");
+		break;
+		case SUCCESS:
+		printf("Operation Success");
+		break;
+		case TIMEOUT:
+		printf("operation in queue");
+		break;
+	}
+	
+	return 0;
+}
