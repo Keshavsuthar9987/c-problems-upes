@@ -1,0 +1,45 @@
+//Q137: Create an enum for user roles (ADMIN, USER, GUEST) and display messages based on role.
+
+/*
+Sample Test Cases:
+Input 1:
+GUEST
+Output 1:
+Welcome Guest!
+
+*/
+#include<stdio.h>
+#include<string.h>
+enum role {ADMIN, USER, GUEST};
+int main () {
+	enum role app;
+	char str[100];
+	scanf("%s",str);
+	if (strcmp(str,"Admin")==0) {
+		app=ADMIN;
+	}
+	else if (strcmp(str,"User")==0) {
+		app=USER;
+	}
+	else if (strcmp(str,"Guest")==0) {
+		app=GUEST;
+	}
+	else {
+		printf("invalid");
+		return 1;
+	}
+	switch(app) {
+		case ADMIN:
+		printf("Welcome Admin");
+		break;
+		case GUEST:
+		printf("Welcome Guest!");
+		break;
+		case USER:
+		printf("Welcome User!");
+		break;
+	}
+		
+	return 0;
+}
+		
