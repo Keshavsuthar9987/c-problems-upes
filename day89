@@ -1,0 +1,21 @@
+//Q139: Show that enums store integers by printing assigned values.
+
+/*
+Sample Test Cases:
+Input 1:
+No input
+Output 1:
+SUCCESS=0, FAILURE=1, TIMEOUT=2
+
+*/
+#include<stdio.h>
+#include<string.h>
+enum role {ADMIN=1, USER=2, GUEST=3};
+int main () {
+	printf("Admin=%d\n",ADMIN);
+	printf("USER=%d\n",USER);
+	printf("GUEST=%d\n",GUEST);
+	
+	return 0;
+}
+		
