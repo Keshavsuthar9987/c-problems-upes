@@ -1,31 +1,33 @@
-#include <stdio.h>
+//Q142: Store details of 5 students in an array of structures and print all.
 
-// Define the structure for Student details
-struct Student {
-    char name[50];
-    int roll;
-    int marks;
-};
+/*
+Sample Test Cases:
+Input 1:
+Details of 5 students (Name, Roll, Marks)
+Output 1:
+Tabular list of all 5 students with their details
 
+*/
+#include<stdio.h>
+typedef struct student {
+	char name[20];
+	int roll;
+	float marks;
+}stud;
 int main() {
-    // Array of structures to store details of exactly 5 students
-    struct Student students[5];
-
-    // 1. Input student details
-    printf("Enter details for 5 students (Name, Roll, Marks):\n");
-    for (int i = 0; i < 5; i++) {
-        if (scanf("%49s %d %d", students[i].name, &students[i].roll, &students[i].marks) != 3) {
-            printf("Error reading input. Please restart the program.\n");
-            return 1;
-        }
-    }
-
-    // 2. Output student details in a formatted table
-    printf("\n%-15s | %-10s | %-5s\n", "Name", "Roll No", "Marks");
-    printf("----------------------------------------\n");
-    for (int i = 0; i < 5; i++) {
-        printf("%-15s | %-10d | %-5d\n", students[i].name, students[i].roll, students[i].marks);
-    }
-
-    return 0;
+	stud s[5];
+	for (int i=0;i<5;i++) {
+		printf("enter name ");
+	    scanf("%s",&s[i].name);
+	    printf("enter marks ");
+	    scanf("%f",&s[i].marks);
+	    printf("enter roll no\n");
+	    scanf("%d",&s[i].roll);
+	}
+	for (int i=0;i<5;i++) {
+		printf("Name: %s | Roll: %d | Marks: %.2f\n",s[i].name,s[i].roll,s[i].marks);
+	}
+	return 0;
 }
+	
+   	
