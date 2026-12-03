@@ -21,7 +21,7 @@ int main() {
 	printf("enter name");
 	scanf("%s",&s1.name);
 	printf("enter marks");
-	scanf("%.2f",&s1.marks);
+	scanf("%f",&s1.marks);
 	printf("enter roll no");
 	scanf("%d",&s1.roll);
 	printf("Name: %s | Roll: %d | Marks: %f",s1.name,s1.roll,s1.marks);
