@@ -1,0 +1,41 @@
+//Q143: Find and print the student with the highest marks.
+
+/*
+Sample Test Cases:
+Input 1:
+3 students: Ravi 101 95, Sita 102 85, Aman 103 88
+Output 1:
+Topper: Ravi (Marks: 95)
+
+*/
+#include<stdio.h>
+typedef struct student {
+	char name[20];
+	float marks;
+}stud;
+int main() {
+	stud s[3];
+	int max,temp;
+	for (int i=0;i<3;i++) {
+		printf("enter name ");
+	    scanf("%s",&s[i].name);
+	    printf("enter marks ");
+	    scanf("%f",&s[i].marks);
+	}
+	for (int i=0;i<3;i++) {
+		printf("Name: %s | Marks: %.2f\n",s[i].name,s[i].marks);
+	}
+	max=0;
+	for (int i=0;i<3;i++) {
+		if (max<s[i].marks) {
+			max=s[i].marks;
+			temp=i;
+		}
+	}
+	printf("topper=%s\tmarks=%d",s[temp].name,max);
+		
+		
+	return 0;
+}
+	
+   	
